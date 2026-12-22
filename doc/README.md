@@ -1,22 +1,22 @@
 This file contains some design notes.
 
-#Architecture
+# Architecture
 
-Application
+## Application
 A library providing way for a program to interact with the computer system. In particular, it:
 - Provides a way to manage object life cycle,
 - Report errors.
 - Allow to configure the program.
 
-Audio
+## Audio
 A library that provides a way to play sounds and music while playing the game.
 
-GUI
+## GUI
 A library that provides a way for the user to interact with the application in an organised manner.
 - provides widget on screen.
 
-GameWorld
+## GameWorld
 A library that provides gamemechanics.
 
-Renderer
+## Renderer
 A library that provides a way to render game world entities to the user interface.

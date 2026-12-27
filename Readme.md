@@ -23,9 +23,7 @@ The executable is written to `build/bin/ZMoag`.
 
 ## Running in the container
 
-The game loads its assets (`gfx/`, `fonts/`, ...) relative to the current
-directory, so it must be started from the repository root. To open its window
-on the host Wayland desktop:
+To open the game window on the host Wayland desktop:
 
 ```sh
 podman run --rm --security-opt label=disable -v "$PWD":/workspace \
@@ -45,6 +43,19 @@ podman run --rm -v "$PWD":/workspace:Z \
 
 ## Running on the host
 
-The binary can also be run directly from the repository root as
-`./build/bin/ZMoag`, provided SDL3, SDL3_image and SDL3_ttf are installed on
+The binary can also be run directly as `./build/bin/ZMoag`, provided SDL3, SDL3_image and SDL3_ttf are installed on
 the host (on Fedora: `sudo dnf install SDL3 SDL3_image SDL3_ttf`).
+
+## Assets
+
+The build copies `assets/` next to the executable, and the game loads its
+images and fonts from there whatever the current directory is. To use another
+directory, set either of these (the first one wins):
+
+1. the `ZMOAG_ASSETS` environment variable, e.g.
+   `ZMOAG_ASSETS=./assets ./build/bin/ZMoag` to use the source assets without
+   rebuilding;
+2. `assets_directory=<path>` in `options.txt`, which is read from the current
+   directory.
+
+Relative paths are relative to the current directory.

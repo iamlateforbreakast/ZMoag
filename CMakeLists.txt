@@ -47,6 +47,8 @@ set(SOURCES
     # Application module
     src/Application/Application.cpp
     src/Application/Application.h
+    src/Application/Assets.cpp
+    src/Application/Assets.h
     src/Application/CommandLine.cpp
     src/Application/CommandLine.h
     src/Application/FileStore.cpp
@@ -131,6 +133,14 @@ target_link_libraries(ZMoag PRIVATE SDL3::SDL3 SDL3_image::SDL3_image SDL3_ttf::
 target_include_directories(ZMoag
     PRIVATE
         ${INCLUDE_DIRS}
+)
+
+# Copy the assets next to the executable, where the game looks for them.
+# A separate target, so that they are refreshed even if ZMoag is not relinked.
+add_custom_target(assets ALL
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+            ${CMAKE_SOURCE_DIR}/assets $<TARGET_FILE_DIR:ZMoag>/assets
+    COMMENT "Copying assets"
 )
 
 # Enable testing

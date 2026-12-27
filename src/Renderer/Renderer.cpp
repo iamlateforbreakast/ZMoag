@@ -5,14 +5,15 @@
 //
 #include <fstream>
 
+#include <Assets.h>
 #include <Renderer.h>
 
 GameRenderer::GameRenderer(GameWorld* world) : Object(NULL, "Renderer")
 {
    std::string filename;
    
-   // Get the gfx directory list
-   filename = appl->getStringOption("GFX_directory") + "/classic.txt";
+   // Get the gfx list
+   filename = Assets::path("gfx/classic.txt");
    load(filename);
 }
 
@@ -83,7 +84,7 @@ void GameRenderer::load(const std::string filename)
             gfx_file >> nb_frames;
             gfx_file >> nb_states;
             nb_pixmap_read ++;
-            gfx_data[nb_pixmap_read] = new PixmapArray("./gfx/"+pixmap_filename, nb_frames, nb_states);
+            gfx_data[nb_pixmap_read] = new PixmapArray(Assets::path("gfx/"+pixmap_filename), nb_frames, nb_states);
          }
       }
    }

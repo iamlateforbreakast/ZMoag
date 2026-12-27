@@ -6,8 +6,10 @@
 
 #include <string>
 #include <cstdarg>
+#include <iostream>
 
 #include <Application.h>
+#include <Assets.h>
 
 Application::Application(int argc, char **argv) : Object(NULL, "Application")
 { 
@@ -62,6 +64,12 @@ void Application::start()
 
    commandLine = new CommandLine(this);
    options = new Options("./options.txt");
+   if (!Assets::init(options->getStringOption("assets_directory")))
+   {
+      std::cerr << "Assets directory not found: " << Assets::directory() << std::endl;
+      fatal("Assets directory not found: %s\n",Assets::directory().c_str());
+   }
+   info("Using assets directory %s\n",Assets::directory().c_str());
    audio = new AudioPlayer(this);
    world = new GameWorld(this);
    renderer = new GameRenderer(world);
